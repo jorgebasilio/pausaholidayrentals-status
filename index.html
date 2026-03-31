@@ -563,6 +563,144 @@
       color: var(--text-muted);
       letter-spacing: 0.14em;
     }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding: 24px 20px 28px;
+      }
+
+      .header-right {
+        text-align: left;
+      }
+
+      .main {
+        padding: 32px 20px 64px;
+      }
+
+      .alert {
+        padding: 18px 18px;
+        margin-bottom: 36px;
+      }
+
+      .section {
+        margin-bottom: 40px;
+      }
+
+      .section-header {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+
+      .data-row {
+        grid-template-columns: 1fr;
+      }
+
+      .data-key {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 11px 14px;
+        min-width: 0;
+      }
+
+      .data-val {
+        padding: 12px 14px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .dns-head,
+      .dns-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .dns-head {
+        padding: 10px 14px;
+      }
+
+      .dns-head span:not(:last-child) {
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .dns-row {
+        padding: 12px 14px;
+      }
+
+      .dns-type,
+      .dns-name,
+      .dns-val {
+        overflow-wrap: anywhere;
+      }
+
+      .diagnosis-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 36px 1fr;
+      }
+
+      .step-content {
+        padding: 2px 0 28px 12px;
+        min-width: 0;
+      }
+
+      .step-title {
+        font-size: 16px;
+      }
+
+      .code-block {
+        padding: 10px 12px;
+        font-size: 10px;
+      }
+
+      .rights-box {
+        padding: 18px 16px;
+      }
+
+      .doc-footer {
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px 20px;
+        text-align: center;
+      }
+
+      img.header-logo {
+        height: 48px !important;
+        max-width: 100%;
+        object-fit: contain;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .main {
+        padding: 24px 16px 48px;
+      }
+
+      .header {
+        padding: 20px 16px 24px;
+      }
+
+      .status-badge {
+        letter-spacing: 0.1em;
+        font-size: 8px;
+        max-width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .doc-label {
+        letter-spacing: 0.16em;
+      }
+    }
   </style>
 </head>
 
@@ -571,7 +709,7 @@
   <header class="header">
     <div class="logo-area">
       <div class="logo-block">
-        <img src="https://pausaholidayrentals.com/wp-content/uploads/2024/10/logo-pausa-white-550x274.png"
+        <img class="header-logo" src="https://pausaholidayrentals.com/wp-content/uploads/2024/10/logo-pausa-white-550x274.png"
           alt="Pausa Holiday Rentals"
           style="height:64px; width:auto; filter:invert(1) brightness(0) saturate(0) invert(0.15) sepia(0.3) hue-rotate(10deg) brightness(0.4);">
         <div class="logo-wordmark" style="display:none">
