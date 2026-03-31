@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório Técnico - Pausa Holiday Rentals</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: url(https://fonts.gstatic.com/s/montserrat/v31/JTUQjIg1_i6t8kCHKm459WxRxC7m0dR9pBOi.woff2) format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Montserrat';
+      src: url(https://fonts.gstatic.com/s/montserrat/v31/JTURjIg1_i6t8kCHKm45_ZpC3gTD_u50.woff2) format('woff2');
+      font-weight: 300;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Montserrat';
+      src: url(https://fonts.gstatic.com/s/montserrat/v31/JTURjIg1_i6t8kCHKm45_bZF3gTD_u50.woff2) format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Montserrat';
+      src: url(https://fonts.gstatic.com/s/montserrat/v31/JTURjIg1_i6t8kCHKm45_dJE3gTD_u50.woff2) format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+  </style>
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --surface2: #f5f3ef;
+      --border: #e8e3da;
+      --border-strong: #cec8bc;
+      --accent: #8b6f47;
+      --accent2: #c4933f;
+      --red: #9e3535;
+      --red-bg: #fdf6f6;
+      --red-border: #e8c8c8;
+      --green: #2e6e4e;
+      --green-bg: #f2f8f5;
+      --green-border: #b0d4c0;
+      --amber: #7a5c1a;
+      --amber-bg: #fdf8ee;
+      --amber-border: #e0cc96;
+      --blue: #2a4a78;
+      --blue-bg: #f2f5fb;
+      --blue-border: #b4c6e4;
+      --text: #1c1a17;
+      --text-muted: #7a7060;
+      --text-dim: #4e4840;
+      --serif: 'Montserrat', sans-serif;
+      --sans: 'Montserrat', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 56px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .logo-area {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-name {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      text-transform: lowercase;
+    }
+
+    .logo-tagline {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .doc-label {
+      font-family: var(--sans);
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 2;
+      font-weight: 300;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      padding: 5px 12px;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    .status-badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .25
+      }
+    }
+
+    .gold-line {
+      height: 2px;
+      background: linear-gradient(to right, var(--accent2) 0%, rgba(196, 147, 63, .15) 60%, transparent 100%);
+    }
+
+    .main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 56px 88px;
+    }
+
+    .alert {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--accent2);
+      padding: 22px 26px;
+      margin-bottom: 48px;
+    }
+
+    .alert-title {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .alert p {
+      color: var(--text-dim);
+      font-size: 13.5px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .alert strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .section {
+      margin-bottom: 52px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 3px 9px;
+      letter-spacing: 0.08em;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .data-table {
+      width: 100%;
+      border: 1px solid var(--border);
+    }
+
+    .data-row {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-row:last-child {
+      border-bottom: none;
+    }
+
+    .data-key {
+      padding: 13px 18px;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .data-val {
+      padding: 13px 18px;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      font-weight: 300;
+    }
+
+    .data-val.highlight {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .data-val.warn {
+      color: var(--red);
+    }
+
+    .data-val.ok {
+      color: var(--green);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tag-warn {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    .tag-ok {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+
+    .tag-info {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+    }
+
+    .tag-neutral {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .dns-table {
+      width: 100%;
+      border: 1px solid var(--border);
+    }
+
+    .dns-head {
+      display: grid;
+      grid-template-columns: 70px 220px 1fr;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 18px;
+    }
+
+    .dns-head span {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .dns-row {
+      display: grid;
+      grid-template-columns: 70px 220px 1fr;
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .dns-row:last-child {
+      border-bottom: none;
+    }
+
+    .dns-row:nth-child(odd) {
+      background: var(--surface2);
+    }
+
+    .dns-type {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .dns-name {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .dns-val {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 300;
+    }
+
+    .diagnosis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .diag-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+    }
+
+    .diag-card.danger {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+    }
+
+    .diag-card.warn {
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
+    }
+
+    .diag-card.info {
+      border-color: var(--blue-border);
+      background: var(--blue-bg);
+    }
+
+    .diag-icon {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .diag-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 7px;
+      letter-spacing: 0.03em;
+    }
+
+    .diag-body {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+    }
+
+    .step-line {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-connector {
+      width: 1px;
+      flex: 1;
+      background: var(--border-strong);
+      min-height: 24px;
+    }
+
+    .step-content {
+      padding: 2px 0 32px 20px;
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .step-desc strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .code-block {
+      margin-top: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent2);
+      padding: 12px 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .rights-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      padding: 22px 26px;
+      margin-top: 16px;
+    }
+
+    .rights-box p {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.8;
+      margin-bottom: 14px;
+      font-weight: 300;
+    }
+
+    .rights-box p:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    .rights-box strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .law-cite {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      padding: 3px 10px;
+      display: inline-block;
+      margin-top: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .doc-footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="logo-area">
+      <div class="logo-block">
+        <img src="https://pausaholidayrentals.com/wp-content/uploads/2024/10/logo-pausa-white-550x274.png"
+          alt="Pausa Holiday Rentals"
+          style="height:64px; width:auto; filter:invert(1) brightness(0) saturate(0) invert(0.15) sepia(0.3) hue-rotate(10deg) brightness(0.4);">
+        <div class="logo-wordmark" style="display:none">
+          <span class="logo-name">pausa</span>
+          <span class="logo-tagline">Holiday Rentals · Madeira</span>
+        </div>
+      </div>
+      <div
+        style="margin-top:4px; font-family:var(--sans); font-size:9px; font-weight:400; letter-spacing:0.28em; color:var(--text-muted); text-transform:uppercase;">
+        Holiday Rentals · Madeira</div>
+      <div class="doc-label">Relatório de Diagnóstico Técnico</div>
+    </div>
+    <div class="header-right">
+      <div>31 de Março de 2026</div>
+      <div>Ref: PHR-TECH-2026-001</div>
+      <div style="margin-top:4px">Para: Cláudia Martins &amp; Lúcio Bastos</div>
+      <div class="status-badge">Controlo Externo Detectado</div>
+    </div>
+  </header>
+  <div class="gold-line"></div>
+
+  <main class="main">
+
+    <div class="alert">
+      <div class="alert-title">Situação Atual</div>
+      <p>Têm acesso ao <strong>cPanel</strong> e ao <strong>WordPress Admin</strong> - isso é suficiente para fazer um
+        backup completo e migrar para um servidor independente. O que <strong>ainda não têm</strong> é acesso ao painel
+        do registador do domínio (PublicDomainRegistry.com) nem o código de transferência (AuthInfo/EPP code). Este
+        documento explica os vossos direitos e o plano passo a passo para recuperar o controlo total.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <span class="section-title">Registo do Domínio (WHOIS)</span>
+      </div>
+      <div class="data-table">
+        <div class="data-row">
+          <div class="data-key">Domínio</div>
+          <div class="data-val highlight">pausaholidayrentals.com</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Registrador</div>
+          <div class="data-val">PDR Ltd. d/b/a PublicDomainRegistry.com</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Data de Criação</div>
+          <div class="data-val">17 de outubro de 2023</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Data de Expiração</div>
+          <div class="data-val ok">17 de outubro de 2026 <span class="tag tag-ok">Válido</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Estado</div>
+          <div class="data-val warn">clientTransferProhibited <span class="tag tag-warn">Bloqueado</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Titular (WHOIS)</div>
+          <div class="data-val warn">GDPR Masked - dados ocultos <span class="tag tag-warn">Titular desconhecido</span>
+          </div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Endereço Registado</div>
+          <div class="data-val">Funchal, PT</div>
+        </div>
+      </div>
+      <div class="rights-box">
+        <p><strong>"clientTransferProhibited"</strong> é um bloqueio padrão que impede a transferência do domínio. A
+          agência pode ter ativado este bloqueio deliberadamente. Contudo, <strong>o titular legítimo tem o direito de
+            pedir o desbloqueio a qualquer momento.</strong></p>
+        <p><strong>"GDPR Masked"</strong> significa que os dados do titular estão ocultos por privacidade. O facto de
+          não sabermos se o domínio está registado em nome da vossa empresa ou da agência é um problema sério.
+          <strong>Precisam confirmar isto diretamente com a agência ou com o registador.</strong></p>
+        <span class="law-cite">ICANN Transfer Policy - Direitos do Titular do Domínio</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <span class="section-title">Servidor de Alojamento (Hosting)</span>
+      </div>
+      <div class="data-table">
+        <div class="data-row">
+          <div class="data-key">Endereço IP</div>
+          <div class="data-val highlight">194.39.124.63</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Fornecedor</div>
+          <div class="data-val"><strong>WebHS (WebSP, Lda)</strong> <span class="tag tag-ok">Empresa Portuguesa</span>
+          </div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Localização</div>
+          <div class="data-val">Lisboa / Porto, Portugal</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Painel de Controlo</div>
+          <div class="data-val">cPanel <span class="tag tag-info">Standard</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">CMS Instalado</div>
+          <div class="data-val">WordPress <span class="tag tag-neutral">Sem reservas diretas</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Acesso cPanel</div>
+          <div class="data-val ok">&#10003; Confirmado <span class="tag tag-ok">Têm Acesso</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Acesso WordPress</div>
+          <div class="data-val ok">&#10003; Confirmado - Admin completo <span class="tag tag-ok">Têm Acesso</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Acesso ao Domínio</div>
+          <div class="data-val warn">&#10007; Não disponível <span class="tag tag-warn">Em Falta</span></div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Conta Proprietária</div>
+          <div class="data-val warn">Agência (não o cliente) <span class="tag tag-warn">Risco</span></div>
+        </div>
+      </div>
+      <div class="rights-box">
+        <p>A conta de alojamento no WebHS está em nome da agência. No entanto, <strong>o WebHS é uma empresa portuguesa
+            séria e legítima</strong>, com suporte em português e procedimentos para resolver conflitos entre agências e
+          clientes. Contacto direto: <strong>webhs.pt</strong></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <span class="section-title">Registos DNS - Infraestrutura Completa</span>
+      </div>
+      <div class="dns-table">
+        <div class="dns-head"><span>Tipo</span><span>Hostname</span><span>Valor</span></div>
+        <div class="dns-row">
+          <div class="dns-type">A</div>
+          <div class="dns-name">pausaholidayrentals.com</div>
+          <div class="dns-val">194.39.124.63 - Servidor principal (WebHS)</div>
+        </div>
+        <div class="dns-row">
+          <div class="dns-type">NS</div>
+          <div class="dns-name">-</div>
+          <div class="dns-val">ns1/ns2/ns3/ns4.webhs.org - Controlados pela agência</div>
+        </div>
+        <div class="dns-row">
+          <div class="dns-type">MX</div>
+          <div class="dns-name">-</div>
+          <div class="dns-val">a1/a2/n1.spambusters.email - Filtro de email externo</div>
+        </div>
+        <div class="dns-row">
+          <div class="dns-type">SOA</div>
+          <div class="dns-name">-</div>
+          <div class="dns-val">ns1.webhs.org / reports.webhs.support</div>
+        </div>
+        <div class="dns-row">
+          <div class="dns-type">CNAME</div>
+          <div class="dns-name">www</div>
+          <div class="dns-val">pausaholidayrentals.com (redirecionamento padrão)</div>
+        </div>
+      </div>
+      <div class="rights-box">
+        <p><strong>O email <a href="/cdn-cgi/l/email-protection" class="__cf_email__"
+              data-cfemail="066f6860694676677375676e696a6f62677f74636872676a752865696b">[email&#160;protected]</a>
+            também está sob controlo da agência.</strong> Os registos MX apontam para um serviço configurado pela
+          agência. Enquanto os nameservers (NS) forem da agência, todos os emails passam pelo seu sistema. <strong>Mudar
+            os nameservers resolve tudo de uma vez: site, email e subdomínios.</strong></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <span class="section-title">Diagnóstico - O Que Está em Risco</span>
+      </div>
+      <div class="diagnosis-grid">
+        <div class="diag-card" style="border-color:var(--green-border);background:var(--green-bg)">
+          <div class="diag-icon">&#10003;</div>
+          <div class="diag-title">Acesso ao WordPress Admin</div>
+          <div class="diag-body">Têm acesso de administrador completo. Podem exportar todo o conteúdo: textos, imagens,
+            descrições e configurações agora mesmo.</div>
+        </div>
+        <div class="diag-card" style="border-color:var(--green-border);background:var(--green-bg)">
+          <div class="diag-icon">&#10003;</div>
+          <div class="diag-title">Acesso ao cPanel</div>
+          <div class="diag-body">Com cPanel podem fazer backup completo de ficheiros e base de dados - suficiente para
+            reconstruir o site noutro servidor independente.</div>
+        </div>
+        <div class="diag-card danger">
+          <div class="diag-icon">&#128274;</div>
+          <div class="diag-title">Acesso ao Domínio</div>
+          <div class="diag-body">Sem acesso ao PublicDomainRegistry.com não podem transferir o domínio. É a única peça
+            em falta - mas tem solução clara.</div>
+        </div>
+        <div class="diag-card warn">
+          <div class="diag-icon">&#128231;</div>
+          <div class="diag-title">Email Corporativo</div>
+          <div class="diag-body">O <a href="/cdn-cgi/l/email-protection" class="__cf_email__"
+              data-cfemail="1970777f765969786c6a78717675707d78606b7c776d78756a377a7674">[email&#160;protected]</a> passa
+            pelos servidores da agência. Quando o domínio for transferido, o email também passa para o vosso controlo.
+          </div>
+        </div>
+        <div class="diag-card info">
+          <div class="diag-icon">&#128197;</div>
+          <div class="diag-title">Domínio Válido até 2026</div>
+          <div class="diag-body">O domínio expira em outubro de 2026. Há tempo suficiente para resolver a situação com
+            calma e sem pressão.</div>
+        </div>
+        <div class="diag-card info">
+          <div class="diag-icon">&#127477;&#127481;</div>
+          <div class="diag-title">Hosting em Portugal (WebHS)</div>
+          <div class="diag-body">Podem abrir uma conta própria no WebHS (webhs.pt) e migrar o site diretamente - em
+            português, sem depender da agência.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <span class="section-title">Os Vossos Direitos - O Que a Lei Diz</span>
+      </div>
+      <div class="rights-box">
+        <p><strong>1. O domínio pertence-vos - não à agência.</strong><br>Mesmo que a agência tenha registado o domínio
+          com o vosso dinheiro ou em nome do negócio, o domínio é vosso por direito. Guardem todos os recibos, contratos
+          e emails como prova.</p>
+        <p><strong>2. A agência tem obrigação de fornecer o AuthInfo/EPP code.</strong><br>Segundo a política oficial da
+          ICANN, o titular legítimo tem o direito de transferir o domínio. A agência deve fornecer o código de
+          transferência <strong>em até 5 dias úteis</strong> após pedido escrito. Se recusarem, podem apresentar queixa
+          formal na ICANN gratuitamente.</p>
+        <p><strong>3. Cobrar "gastos de encerramento" não tem base legal.</strong><br>Não existe nenhum conceito
+          jurídico de "taxa de encerramento de site" em Portugal. A agência só pode cobrar faturas em atraso devidamente
+          documentadas. Qualquer valor extra é contestável em tribunal.</p>
+        <p><strong>4. Em Portugal, a lei protege-vos.</strong><br>Se a agência retiver o domínio de forma ilícita, podem
+          recorrer ao Centro de Arbitragem de Conflitos de Consumo de Lisboa ou ao tribunal de pequena instância.</p>
+        <span class="law-cite">ICANN Transfer Policy §3.9 - Transferência não pode ser negada por falta de pagamento de
+          serviços futuros</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <span class="section-title">Plano de Ação - Recuperar o Controlo Total</span>
+      </div>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num">1</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-title">Backup completo via cPanel - fazer agora, antes de qualquer confronto</div>
+            <div class="step-desc">Com o acesso ao cPanel que já têm, façam um backup completo
+              <strong>imediatamente</strong>. Inclui todos os ficheiros e a base de dados MySQL. Guardem num disco
+              externo ou Google Drive. Se a agência cortar o acesso amanhã, têm tudo salvo.
+              <div class="code-block">cPanel → Files → Backup Wizard → Full Account Backup → Download to your computer
+                Alternativa: cPanel → phpMyAdmin → selecionar base de dados → Export → Quick → Go</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num">2</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-title">Dar acesso ao técnico de confiança para apoio no backup e migração (Posso ajudar com isto, se quiserem)</div>
+            <div class="step-desc">Partilhem o acesso ao cPanel e ao WordPress Admin com o vosso técnico de confiança
+              para que ele faça o backup, verifique a estrutura e prepare a migração - sem que a agência saiba ou
+              interfira.
+              <div class="code-block">WordPress Admin → Utilizadores → Adicionar Novo → Função: Administrador → Enviar
+                por email
+                cPanel → partilhar credenciais de forma segura (chamada ou mensagem encriptada)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num">3</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-title">Confirmar em nome de quem está o domínio registado</div>
+            <div class="step-desc">Acedam a <strong>whois.icann.org</strong> e pesquisem
+              <em>pausaholidayrentals.com</em>. Verifiquem o campo "Registrant Organization". Se aparecer o nome da
+              agência, têm argumento legal forte.
+              <div class="code-block">https://whois.icann.org/en/lookup?name=pausaholidayrentals.com
+                (verificar: "Registrant Organization" e "Registrant Email")</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num">4</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-title">Pedir o AuthInfo/EPP code à agência por escrito</div>
+            <div class="step-desc">Enviem email formal pedindo o código de transferência.
+              <div class="code-block">Assunto: Pedido formal - AuthInfo/EPP code do dominio pausaholidayrentals.com
+                <br>
+                Vimos por este meio solicitar formalmente o AuthInfo/EPP code
+                do dominio pausaholidayrentals.com para efeitos de transferencia
+                para um registador de nossa escolha.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num">5</div>
+            <div class="step-connector"></div>
+          </div>
+          <div class="step-content">
+            <div class="step-title">Transferir o domínio para uma conta própria</div>
+            <div class="step-desc">Com o AuthInfo code, transferem para <strong>Cloudflare Registrar</strong>
+              (recomendado - gratuito, sem markup) ou Namecheap. <strong>Atenção:</strong> antes de iniciar a
+              transferência, é necessário pedir também à agência que remova o bloqueio <em>clientTransferProhibited</em>
+              - sem este passo, nenhum registador consegue processar a transferência. A transferência demora até 7 dias
+              após desbloqueio. Assim que concluída, a agência perde acesso a site, email e subdomínios de uma só vez.
+              <div class="code-block">Cloudflare: dash.cloudflare.com → Domain Registration → Transfer a Domain
+                Custo: ~9 EUR/ano (apenas renovacao anual, sem taxas de transferencia)
+                Tempo: 5 a 7 dias apos aprovacao do pedido</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-line">
+            <div class="step-num">6</div>
+          </div>
+          <div class="step-content">
+            <div class="step-title">Novo servidor, site moderno e reservas diretas</div>
+            <div class="step-desc">Com o backup feito e o domínio sob controlo, estão livres para construir uma presença
+              digital que realmente trabalha para o negócio: reservas diretas sem comissões, sincronização com Airbnb e
+              Booking.com, email profissional e gestão centralizada das 20 propriedades. <strong>O custo de tudo isto é
+                uma fração do que pagaram à agência - e desta vez fica completamente sob o vosso controlo.</strong>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <span class="section-title">Resumo Executivo</span>
+      </div>
+      <div class="data-table">
+        <div class="data-row">
+          <div class="data-key">Domínio registado em</div>
+          <div class="data-val">PublicDomainRegistry.com - via agência</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Hosting em</div>
+          <div class="data-val highlight">WebHS Portugal - empresa portuguesa, contactável diretamente</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Email controlado por</div>
+          <div class="data-val warn">Agência (via spambusters.email nos registos MX)</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Acesso que já têm</div>
+          <div class="data-val ok">&#10003; cPanel + WordPress Admin - suficiente para backup completo</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">"Gastos de encerramento"</div>
+          <div class="data-val warn">Sem base legal como "taxa de encerramento" - faturas em atraso devidamente
+            documentadas são contestáveis em separado</div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Urgência</div>
+          <div class="data-val ok">Domínio válido até outubro de 2026 - recomendado resolver nos próximos 30–60 dias
+          </div>
+        </div>
+        <div class="data-row">
+          <div class="data-key">Próximo passo</div>
+          <div class="data-val highlight">Backup via cPanel → Pedido escrito do AuthInfo code → Cloudflare</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+
+</html>
